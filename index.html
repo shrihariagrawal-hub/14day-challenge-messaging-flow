@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>14 Day FREE Challenge – WA Messaging Journey</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 24px;
+    }
+    h1 {
+      text-align: center;
+      color: #1a237e;
+      font-size: 1.7rem;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+    .legend {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 22px;
+      max-width: 820px;
+      margin: 0 auto 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      font-size: 0.88rem;
+      color: #333;
+    }
+    .legend h3 { margin: 0 0 8px; color: #1a237e; }
+    .legend-grid { display: flex; gap: 30px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+    .mermaid {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<h1>14 Day FREE Strength Training Challenge</h1>
+<div class="subtitle">WhatsApp Messaging Journey — Complete Flow (42 Messages)</div>
+
+<div class="legend">
+  <h3>Date Legend</h3>
+  <div class="legend-grid">
+    <div class="legend-item"><b>X</b> = Challenge Start (Monday)</div>
+    <div class="legend-item"><b>X-7</b> = 1 week before start</div>
+    <div class="legend-item"><b>X-2</b> = Saturday before start</div>
+    <div class="legend-item"><b>X-1</b> = Sunday (Orientation Day)</div>
+    <div class="legend-item"><b>X+1 to X+13</b> = Challenge Days 2–14</div>
+    <div class="legend-item"><b>X+6</b> = 1st Sunday (Bonus)</div>
+    <div class="legend-item"><b>X+9</b> = 2nd Wednesday (Meet Trainer)</div>
+    <div class="legend-item"><b>X+13</b> = 2nd Sunday (Bonus + Last Day)</div>
+  </div>
+</div>
+
+<div class="mermaid">
+flowchart TD
+
+  %% ──────────────────────────────────────────
+  %% PRE-CHALLENGE
+  %% ──────────────────────────────────────────
+  USER(["👤 REACTIVATION USER\n(Lifetime Free)"])
+  USER --> OUTREACH
+
+  subgraph PRE["📣 PRE-CHALLENGE — X-7"]
+    direction TB
+    OUTREACH["📣 Outreach Message\nVariant A or B · Manual\nX-7 | Time: TBD\nTarget: All reactivation users"]
+    OUTREACH --> |"I WANT TO BE STRONG"| REGISTER
+    OUTREACH --> |"I WILL JOIN NEXT TIME"| NOEXIT(["🔴 No Action"])
+    OUTREACH --> |"BLOCK"| BLOCKED(["⛔ Blocked"])
+  end
+
+  %% ──────────────────────────────────────────
+  %% ONBOARDING
+  %% ──────────────────────────────────────────
+  REGISTER(["✅ User Registers"])
+
+  subgraph ONBOARD["📲 ONBOARDING — X-2 to X+1"]
+    direction TB
+    VERIFY["📲 Verification Reminder\nScheduler · 5 mins post-registration\nX-2 to X+1 · Target: Unverified users"]
+    VERIFY --> |"CONFIRM MY NUMBER"| BOT1
+    BOT1["🤖 Bot: Step 1 Confirmed\nImage: Journey confirmed\nStarts Monday"]
+    BOT1 --> BOT2["🤖 Bot: Step 2 — Batch Info\nMorning: 6:30 / 7:30 / 8:30 AM\nEvening: 5 / 6 / 7 / 8 PM\nLinks sent on WhatsApp daily"]
+    BOT2 --> TRAINER_VID
+    TRAINER_VID["🎥 Trainer Welcome Video\nScheduler · X-2 (Sat) @ 10:00\nTrishala's message · Confirm attendance\nTarget: Registered ≤ X-2 10AM"]
+    TRAINER_VID --> |"LETS BECOME STRONG / I WILL TRY"| ORI_INFO
+  end
+
+  REGISTER --> VERIFY
+
+  %% ──────────────────────────────────────────
+  %% ORIENTATION
+  %% ──────────────────────────────────────────
+  subgraph ORIENT["🎓 ORIENTATION — X-1 · X · X+1"]
+    direction TB
+    ORI_INFO["📅 Orientation Session Info\nScheduler · X-2/X-1 @ 18:00\nSun: 11AM–11:30 or 6–6:30 PM\nTopics: Schedule · Why Strength · Tips"]
+
+    ORI_INFO --> ORI_M["⏰ Morning Reminder\nX-1 (Sun) @ 10:30\nOrientation @ 11 AM today"]
+    ORI_INFO --> ORI_E["⏰ Evening Reminder\nX-1 (Sun) @ 17:30\nOrientation @ 6 PM today"]
+
+    ORI_M --> ATT_Q{Attended\nOrientation?}
+    ORI_E --> ATT_Q
+
+    ATT_Q --> |"✅ Yes"| ORI_ATTEND["✅ Attendance Confirmed\n+ Strength Handbook\nX-1 @ 11:30 or 18:30\nHandbook: exercises · nutrition"]
+    ATT_Q --> |"❌ No"| ORI_REC["📹 Recording Link\nX-1 @ 19:30\nFor non-attendees"]
+
+    ORI_ATTEND --> PRE9PM
+    ORI_REC --> PRE9PM
+
+    %% Late registrants
+    LATE_M["⏰ Late Orientation Reminder\n[Morning] X / X+1 @ 10:00\nFor late registrants\nOrientation @ 8:30 PM"]
+    LATE_E["⏰ Late Orientation Reminder\n[Evening] X / X+1 @ 20:00\nOrientation @ 8:30 PM\n'We begin at 8:25 PM'"]
+    LATE_M --> PRE9PM
+    LATE_E --> PRE9PM
+  end
+
+  ORI_INFO -.->|"Late registrants\n(registered post Sun 6PM)"| LATE_M
+  ORI_INFO -.->|"Late registrants\n(registered post Sun 6PM)"| LATE_E
+
+  %% ──────────────────────────────────────────
+  %% DAILY SESSION FLOW
+  %% ──────────────────────────────────────────
+  PRE9PM["🌙 Pre-Session 9PM\nScheduler · X-1 @ 21:00\n'Day 1 is tomorrow'\nAll batches preview"]
+
+  subgraph DAILY["📆 DAILY JOURNEY — X to X+13  (Both Weeks, Mon–Sun)"]
+    direction TB
+
+    MORN["☀️ Morning Session Reminder\nScheduler · Daily @ 06:00\nSession @ 6:30 / 7:30 / 8:30 AM\nFocus: today's topic · personal link"]
+    MORN --> ATT_M{Attended\nMorning\nSession?}
+    ATT_M --> |"✅ Yes"| MS_CHECK
+    ATT_M --> |"❌ No"| EVE
+    EVE["🌆 Evening Session Reminder\nScheduler · Daily @ 16:30\nSession @ 5 / 6 / 7 / 8 PM\nOnly if missed morning"]
+    EVE --> ATT_E{Attended\nEvening\nSession?}
+    ATT_E --> |"✅ Yes"| MS_CHECK
+    ATT_E --> |"❌ No"| ABSENT
+
+    ABSENT{Missed 3\nconsec. days?}
+    ABSENT --> |"✅ Yes"| PAUSE["⏸️ PAUSE MESSAGE\nScheduler · @ 06:00\nMessages paused\n'Click I WILL ATTEND to resume'"]
+    PAUSE --> |"I WILL ATTEND"| MORN
+    ABSENT --> |"❌ No"| DIET
+
+    MS_CHECK{Milestone\nDay?}
+    MS_CHECK --> |"Day 1"| M1["🥇 Milestone 1\n1 Day ✅ · Next: 3 Days\nHabit tracker shown"]
+    MS_CHECK --> |"Day 3"| M2["🥈 Milestone 2\n3 Days ✅ · Next: 7 Days\nHabit tracker shown"]
+    MS_CHECK --> |"Day 7"| M3["🥉 Milestone 3\n7 Days ✅ · Next: 14 Days\nHabit tracker shown"]
+    MS_CHECK --> |"Day 14"| M4["🏆 Milestone 4\n14 Days ✅ Champion!\nHabit tracker full"]
+    MS_CHECK --> |"Other Day"| ATT_MSG["✅ Normal Attendance Message\n+ Weekly Habit Tracker\n+ Today's Form Guide link"]
+
+    M1 --> DIET
+    M2 --> DIET
+    M3 --> DIET
+    M4 --> DIET
+    ATT_MSG --> DIET
+
+    DIET["🥗 Diet Snippet\nScheduler · Daily @ 11:00\nNutrition tips (e.g. Dal = plant protein)\nAll users"]
+
+    DIET --> NIGHT_Q{Attended\nClass Today?}
+    NIGHT_Q --> |"✅ Yes"| NIGHT_ATT["🌙 9PM — Keep Going!\nScheduler · @ 21:00\nTomorrow's focus + batch times\n'Stay Consistent, Stay Focused!'"]
+    NIGHT_Q --> |"❌ No"| NIGHT_ABS["🌙 9PM — You Can Do It!\nScheduler · @ 21:00\nTomorrow's focus + batch times\n'Ready to start strong tomorrow?'"]
+    NIGHT_ATT --> NEXT_DAY{Next Day\nor End?}
+    NIGHT_ABS --> NEXT_DAY
+    NEXT_DAY --> |"Continue Daily"| MORN
+  end
+
+  PRE9PM --> MORN
+
+  %% ──────────────────────────────────────────
+  %% WEEKEND BONUS SESSIONS
+  %% ──────────────────────────────────────────
+  subgraph BONUS1["🎯 WEEK 1 BONUS — X+5 / X+6"]
+    direction TB
+    SAT1_9PM["📢 Saturday 9PM Preview\nScheduler · X+5 @ 21:00\n'Bonus Session tomorrow'\n@ 11 AM & 8:30 PM"]
+    SUN1_M["🎯 Bonus Session Morning\nScheduler · X+6 @ 10:15\nTopic: Importance of Strength Training\nSession @ 11–11:30 AM"]
+    SUN1_E["🎯 Bonus Session Evening\nScheduler · X+6 @ 20:00\nTopic: Importance of Strength Training\nSession @ 8:30–9 PM"]
+    SAT1_9PM --> SUN1_M
+    SAT1_9PM --> SUN1_E
+  end
+
+  subgraph MEET_TRAINER["👩‍🏫 MEET YOUR TRAINER — X+9"]
+    direction TB
+    MT_INFO["👩‍🏫 Meet Trainer Info\nScheduler · X+9 (2nd Wed) @ 10:00\nLive Q&A @ 8:30 PM\n'Ask questions, share experience'"]
+    MT_LINK["🔗 Live YouTube Link\nScheduler · X+9 @ 18:45\n'JOIN NOW & interact with Trishala'\nLink shared"]
+    MT_INFO --> MT_LINK
+  end
+
+  subgraph BONUS2["🎯 WEEK 2 BONUS — X+12 / X+13"]
+    direction TB
+    SAT2_9PM["📢 Saturday 9PM Preview\nScheduler · X+12 @ 21:00\n'Bonus Session tomorrow'\n@ 11 AM & 8:30 PM"]
+    SAT2_PAID_INFO["📣 Paid Program Session Info\nScheduler · X+12 @ 21:00\nTopics: How to continue · Pricing · Q&A"]
+    SAT2_JOIN_M["📲 Bonus Morning Join\nScheduler · X+12 @ 10:30\nJoin @ 11 AM IST"]
+    SAT2_JOIN_E["📲 Bonus Evening Join\nScheduler · X+12 @ 19:30\nJoin @ 8 PM IST"]
+    SUN2_M["🎯 Bonus Session Morning\nScheduler · X+13 @ 10:15\nTopic: Importance of Diet for Strength\n@ 11–11:30 AM"]
+    SUN2_E["🎯 Bonus Session Evening\nScheduler · X+13 @ 20:00\nTopic: Importance of Diet for Strength\n@ 8:30–9 PM"]
+    SAT2_9PM --> SAT2_PAID_INFO
+    SAT2_PAID_INFO --> SAT2_JOIN_M
+    SAT2_PAID_INFO --> SAT2_JOIN_E
+    SAT2_9PM --> SUN2_M
+    SAT2_9PM --> SUN2_E
+  end
+
+  %% ──────────────────────────────────────────
+  %% END OF CHALLENGE
+  %% ──────────────────────────────────────────
+  subgraph ENDGAME["💰 END OF CHALLENGE — X+11 to X+14"]
+    direction TB
+    FEEDBACK["📝 Feedback Message\nScheduler · X+12 / X+13 @ 12:00\nTarget: Users who attended ≥ 1 class\n'Share your experience'"]
+
+    SEG{National or\nInternational\nUser?}
+    PAY_IN["💰 Payment — India\nScheduler · X+11 to X+14 @ 14:00\n3M Plan: ₹2,399 (was ₹3,599) · 33% off\n6M Plan: ₹3,299 (was ₹6,599) · 50% off\nTarget: Unpaid National users"]
+    PAY_INTL["💰 Payment — International\nScheduler · X+11 to X+14 @ 14:00\n3M Plan: $39 (was $59) · 34% off\n6M Plan: $59 (was $118) · 50% off\nTarget: Unpaid International users"]
+
+    SEG --> |"🇮🇳 India"| PAY_IN
+    SEG --> |"🌍 International"| PAY_INTL
+    PAY_IN --> FEEDBACK
+    PAY_INTL --> FEEDBACK
+    FEEDBACK --> OUTCOME{Decision}
+    OUTCOME --> |"Paid"| PAID_USER(["🎉 PAID USER\nContinues Strong Everyday"])
+    OUTCOME --> |"Not Paid"| FREE_END(["👋 FREE USER\nChallenge Ends"])
+  end
+
+  NEXT_DAY --> |"Reached X+11"| SEG
+  NEXT_DAY --> |"X+5 (Sat)"| SAT1_9PM
+  NEXT_DAY --> |"X+9 (Wed)"| MT_INFO
+  NEXT_DAY --> |"X+12 (Sat)"| SAT2_9PM
+
+  %% ──────────────────────────────────────────
+  %% STYLING
+  %% ──────────────────────────────────────────
+  classDef outreach fill:#fff3e0,stroke:#f57c00,color:#000
+  classDef onboard fill:#e8f5e9,stroke:#388e3c,color:#000
+  classDef orient fill:#e3f2fd,stroke:#1976d2,color:#000
+  classDef daily fill:#f3e5f5,stroke:#7b1fa2,color:#000
+  classDef milestone fill:#fce4ec,stroke:#c2185b,color:#000
+  classDef bonus fill:#e0f7fa,stroke:#00796b,color:#000
+  classDef endgame fill:#fff8e1,stroke:#f9a825,color:#000
+  classDef terminal fill:#eceff1,stroke:#546e7a,color:#000
+  classDef pause fill:#ffebee,stroke:#c62828,color:#000
+
+  class OUTREACH outreach
+  class VERIFY,BOT1,BOT2,TRAINER_VID onboard
+  class ORI_INFO,ORI_M,ORI_E,ORI_ATTEND,ORI_REC,LATE_M,LATE_E orient
+  class MORN,EVE,DIET,NIGHT_ATT,NIGHT_ABS,PRE9PM daily
+  class M1,M2,M3,M4,ATT_MSG,MS_CHECK milestone
+  class SAT1_9PM,SUN1_M,SUN1_E,MT_INFO,MT_LINK,SAT2_9PM,SAT2_PAID_INFO,SAT2_JOIN_M,SAT2_JOIN_E,SUN2_M,SUN2_E bonus
+  class SEG,PAY_IN,PAY_INTL,FEEDBACK,OUTCOME endgame
+  class PAID_USER,FREE_END,NOEXIT,BLOCKED terminal
+  class PAUSE pause
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      curve: 'basis'
+    },
+    themeVariables: {
+      fontSize: '13px'
+    }
+  });
+</script>
+
+<div style="max-width:900px;margin:32px auto 0;background:#fff;border-radius:10px;padding:22px 28px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
+  <h2 style="color:#1a237e;margin-top:0;">Message Summary by Phase</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+    <thead>
+      <tr style="background:#e8eaf6;color:#1a237e;">
+        <th style="padding:8px 12px;text-align:left;">Phase</th>
+        <th style="padding:8px 12px;text-align:left;">Timing</th>
+        <th style="padding:8px 12px;text-align:left;">Messages</th>
+        <th style="padding:8px 12px;text-align:left;">Route</th>
+        <th style="padding:8px 12px;text-align:left;">Target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:8px 12px;font-weight:bold;">Outreach</td>
+        <td style="padding:8px 12px;">X-7</td>
+        <td style="padding:8px 12px;">Variant A & B (2 msgs)</td>
+        <td style="padding:8px 12px;">Manual</td>
+        <td style="padding:8px 12px;">Reactivation / lifetime free users</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;background:#fafafa;">
+        <td style="padding:8px 12px;font-weight:bold;">Onboarding</td>
+        <td style="padding:8px 12px;">X-2 to X+1</td>
+        <td style="padding:8px 12px;">Verification · Bot Steps 1&2 · Trainer Video (4 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler + Bot</td>
+        <td style="padding:8px 12px;">New registrants</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:8px 12px;font-weight:bold;">Orientation</td>
+        <td style="padding:8px 12px;">X-2 to X+1</td>
+        <td style="padding:8px 12px;">Info · Morning/Eve reminders · Attendance/Recording · Late reminders (7 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">Registered ≤ X-2 10AM · split by attendance</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;background:#fafafa;">
+        <td style="padding:8px 12px;font-weight:bold;">Daily Session</td>
+        <td style="padding:8px 12px;">X to X+13 (daily)</td>
+        <td style="padding:8px 12px;">Morning · Evening (if missed AM) · Attendance/Milestone · Diet · 9PM (present/absent) · Pause (8+ msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">All active users · split by attendance</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:8px 12px;font-weight:bold;">Milestones</td>
+        <td style="padding:8px 12px;">User-specific</td>
+        <td style="padding:8px 12px;">Day 1 · Day 3 · Day 7 · Day 14 (4 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">Replaces normal attendance message</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;background:#fafafa;">
+        <td style="padding:8px 12px;font-weight:bold;">Bonus Sessions</td>
+        <td style="padding:8px 12px;">X+5, X+6, X+12, X+13</td>
+        <td style="padding:8px 12px;">Sat 9PM preview · Sun Morning/Eve info (6 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">All users</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:8px 12px;font-weight:bold;">Meet Trainer</td>
+        <td style="padding:8px 12px;">X+9</td>
+        <td style="padding:8px 12px;">Info · YouTube Link (2 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">All users</td>
+      </tr>
+      <tr style="border-bottom:1px solid #eee;background:#fafafa;">
+        <td style="padding:8px 12px;font-weight:bold;">Conversion</td>
+        <td style="padding:8px 12px;">X+11 to X+14</td>
+        <td style="padding:8px 12px;">Payment India · Payment International · Feedback · Paid Program info (5 msgs)</td>
+        <td style="padding:8px 12px;">Scheduler</td>
+        <td style="padding:8px 12px;">Unpaid users · split by geography</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="color:#1a237e;margin-top:28px;">Key Decision Points</h2>
+  <ul style="font-size:0.9rem;line-height:1.8;">
+    <li><b>Registration CTA:</b> Outreach → I WANT TO BE STRONG → enters onboarding funnel</li>
+    <li><b>Verification gate:</b> Must click CONFIRM MY NUMBER to get session links & reminders</li>
+    <li><b>Orientation split:</b> Attended → Handbook | Not attended → Recording link</li>
+    <li><b>Morning/Evening split:</b> Evening reminder only fires if user missed morning session</li>
+    <li><b>Attendance vs Milestone:</b> Days 1/3/7/14 replace normal attendance message with celebratory milestone</li>
+    <li><b>9PM message personalization:</b> "Keep Going!" (if attended) vs "You Can Do It!" (if absent)</li>
+    <li><b>Pause logic:</b> 3 consecutive missed days → messages paused → re-opt-in via "I WILL ATTEND"</li>
+    <li><b>Payment segmentation:</b> India (₹ pricing) vs International ($ pricing) — both X+11 to X+14</li>
+  </ul>
+</div>
+
+</body>
+</html>
